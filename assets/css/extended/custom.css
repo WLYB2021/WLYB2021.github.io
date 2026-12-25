@@ -1545,15 +1545,155 @@ body.ed-shell-body { background: var(--theme); }
   }
 }
 
-/* 正文配图：SVG 由 render-image 钩子内联，颜色跟随 .light / .dark 的变量 */
+/* 正文配图：SVG 由 render-image 钩子内联，颜色跟随 .light / .dark 的变量。
+   上边距额外留出 40px 给上方的工具条（标题 + 全屏按钮），尽量贴紧正文。 */
 .ed-single .post-content .ed-figure {
-  margin: 1.8em 0;
+  position: relative;
+  margin: calc(1.1em + 40px) 0 1.4em;
 }
-.ed-single .post-content .ed-figure svg {
+.ed-single .post-content .ed-figure > svg {
   display: block;
   width: 100%;
   height: auto;
   border-radius: 6px;
+}
+
+/* 普通 img 外包 .ed-media，承载上方工具条 */
+.ed-single .post-content .ed-media {
+  position: relative;
+  margin: calc(1.1em + 40px) auto 1.4em;
+}
+.ed-single .post-content .ed-media img {
+  margin: 0 auto;
+}
+
+/* ---------- 图片全屏查看（partials/image_zoom.html） ---------- */
+/* 图片上方工具条：左标题、右全屏按钮，贴在图片上沿之外，不压图内内容 */
+.ed-single .post-content .ed-fig-bar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: calc(100% + 8px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+/* 图标题：运行时生成（图 N + 说明），替代原先烘焙进 SVG 的 <text> */
+.ed-single .post-content .ed-fig-title {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  min-width: 0;
+  margin: 0;
+  pointer-events: none;
+  white-space: nowrap;
+}
+.ed-single .post-content .ed-fig-no {
+  flex: none;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: .06em;
+  color: var(--fig-faint, #8a857e);
+}
+.ed-single .post-content .ed-fig-cap {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-size: 13px;
+  letter-spacing: .02em;
+  color: var(--fig-muted, #6f6b66);
+}
+
+.ed-single .post-content .ed-zoom-btn {
+  flex: none;
+  width: 32px;
+  height: 32px;
+  padding: 7px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--theme);
+  color: var(--secondary);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  opacity: .72;
+  transition: opacity .16s ease, color .16s ease, border-color .16s ease;
+}
+.ed-single .post-content .ed-zoom-btn:hover,
+.ed-single .post-content .ed-zoom-btn:focus-visible {
+  opacity: 1;
+  color: var(--accent);
+  border-color: var(--accent);
+}
+.ed-single .post-content .ed-zoom-btn svg { width: 16px; height: 16px; }
+
+.ed-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 900;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 48px 32px;
+  background: rgba(15, 17, 21, .86);
+  opacity: 0;
+  transition: opacity .18s ease;
+}
+.ed-lightbox[hidden] { display: none; }
+.ed-lightbox.is-open { opacity: 1; }
+
+.ed-lightbox-stage {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: auto;
+}
+/* 内联 SVG 铺满舞台，由 viewBox 等比缩放居中；img 按原比例限制在舞台内 */
+.ed-lightbox-stage svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 6px;
+}
+.ed-lightbox-stage img {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 100%;
+  border-radius: 6px;
+}
+
+.ed-lightbox-close {
+  position: absolute;
+  top: 16px;
+  right: 20px;
+  z-index: 1;
+  width: 40px;
+  height: 40px;
+  padding: 9px;
+  border: 1px solid rgba(255, 255, 255, .28);
+  border-radius: 999px;
+  background: rgba(15, 17, 21, .5);
+  color: #fff;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background .16s ease, border-color .16s ease;
+}
+.ed-lightbox-close:hover { background: rgba(15, 17, 21, .78); border-color: rgba(255, 255, 255, .55); }
+.ed-lightbox-close svg { width: 18px; height: 18px; }
+
+body.ed-lightbox-open { overflow: hidden; }
+
+@media (max-width: 640px) {
+  .ed-lightbox { padding: 56px 12px 24px; }
+  .ed-lightbox-close { top: 10px; right: 10px; }
 }
 
 /* 图片：圆角 + 居中，窄屏不撑破正文列 */

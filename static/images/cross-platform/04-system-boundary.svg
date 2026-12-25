@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 300" width="760" height="300" role="img" aria-label="系统能力的边界：共享层声明调用，经框架提供的桥到达四端，再落到各自的系统服务">
+  <rect x="0.5" y="0.5" width="759" height="299" rx="10" fill="var(--fig-bg, #fbfaf8)" stroke="var(--fig-border, #e8e4de)"/>
+  <defs>
+    <marker id="sbMuted" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto">
+      <path d="M0 0 L9 4.5 L0 9 Z" fill="var(--fig-muted, #6f6b66)"/>
+    </marker>
+    <marker id="sbAccent" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto">
+      <path d="M0 0 L9 4.5 L0 9 Z" fill="var(--fig-accent, #b03a2e)"/>
+    </marker>
+  </defs>
+  <g font-family="-apple-system, 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif">
+
+    <!-- ===== 共享层 ===== -->
+    <rect x="24" y="24" width="220" height="52" rx="8" fill="var(--fig-card, #ffffff)" stroke="var(--fig-line, #ddd7cf)"/>
+    <text x="40" y="46" font-size="13" font-weight="700" fill="var(--fig-text, #2b2b2b)">共享层</text>
+    <text x="40" y="64" font-size="11" fill="var(--fig-muted, #6f6b66)">只声明「要播放哪个文件」</text>
+
+    <!-- ===== 桥（边界） ===== -->
+    <path d="M244 50 H278" stroke="var(--fig-accent, #b03a2e)" stroke-width="1.5" fill="none" marker-end="url(#sbAccent)"/>
+    <rect x="280" y="24" width="456" height="52" rx="8" fill="var(--fig-accent-bg, #fdf4f2)" stroke="var(--fig-accent, #b03a2e)" stroke-width="1.2" stroke-dasharray="6 4"/>
+    <text x="296" y="46" font-size="12.5" font-weight="700" fill="var(--fig-accent-strong, #8c2f25)">框架给的桥</text>
+    <text x="296" y="64" font-size="11" fill="var(--fig-accent-strong, #8c2f25)">JSI · platform channel · IPC · expect/actual</text>
+
+    <!-- ===== 四端 ===== -->
+    <rect x="24" y="104" width="172" height="72" rx="8" fill="var(--fig-card, #ffffff)" stroke="var(--fig-line, #ddd7cf)"/>
+    <text x="38" y="126" font-size="12.5" font-weight="700" fill="var(--fig-text, #2b2b2b)">Android</text>
+    <text x="38" y="145" font-size="11" fill="var(--fig-muted, #6f6b66)">Java/Kotlin API</text>
+    <text x="38" y="162" font-size="10.5" fill="var(--fig-muted, #6f6b66)">manifest + 运行时授权</text>
+
+    <rect x="212" y="104" width="172" height="72" rx="8" fill="var(--fig-card, #ffffff)" stroke="var(--fig-line, #ddd7cf)"/>
+    <text x="226" y="126" font-size="12.5" font-weight="700" fill="var(--fig-text, #2b2b2b)">iOS</text>
+    <text x="226" y="145" font-size="11" fill="var(--fig-muted, #6f6b66)">framework API</text>
+    <text x="226" y="162" font-size="10.5" fill="var(--fig-muted, #6f6b66)">Info.plist + 运行时弹窗</text>
+
+    <rect x="400" y="104" width="172" height="72" rx="8" fill="var(--fig-card, #ffffff)" stroke="var(--fig-line, #ddd7cf)"/>
+    <text x="414" y="126" font-size="12.5" font-weight="700" fill="var(--fig-text, #2b2b2b)">桌面</text>
+    <text x="414" y="145" font-size="11" fill="var(--fig-muted, #6f6b66)">系统 API</text>
+    <text x="414" y="162" font-size="10.5" fill="var(--fig-muted, #6f6b66)">Sandbox · UAC · 文件权限</text>
+
+    <rect x="588" y="104" width="148" height="72" rx="8" fill="var(--fig-card, #ffffff)" stroke="var(--fig-line, #ddd7cf)"/>
+    <text x="602" y="126" font-size="12.5" font-weight="700" fill="var(--fig-text, #2b2b2b)">Web</text>
+    <text x="602" y="145" font-size="11" fill="var(--fig-muted, #6f6b66)">浏览器 API</text>
+    <text x="602" y="162" font-size="10.5" fill="var(--fig-muted, #6f6b66)">按 origin 的授权策略</text>
+
+    <g stroke="var(--fig-muted, #6f6b66)" stroke-width="1.4" fill="none">
+      <path d="M110 176 V204" marker-end="url(#sbMuted)"/>
+      <path d="M298 176 V204" marker-end="url(#sbMuted)"/>
+      <path d="M486 176 V204" marker-end="url(#sbMuted)"/>
+      <path d="M662 176 V204" marker-end="url(#sbMuted)"/>
+    </g>
+
+    <!-- ===== 系统服务 ===== -->
+    <rect x="24" y="210" width="712" height="44" rx="8" fill="var(--fig-card, #ffffff)" stroke="var(--fig-line, #ddd7cf)"/>
+    <text x="380" y="237" font-size="12.5" font-weight="700" text-anchor="middle" fill="var(--fig-text, #2b2b2b)">系统服务：播放引擎 · 密钥存储 · 通知中心 · 时区</text>
+  </g>
+</svg>

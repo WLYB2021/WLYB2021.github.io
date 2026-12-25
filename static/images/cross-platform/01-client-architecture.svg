@@ -1,0 +1,283 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1834 944" role="img" aria-labelledby="svgTitle svgDesc">
+  <title id="svgTitle">通用客户端 · 多对多领域连接图</title>
+  <desc id="svgDesc">中部是 App Runtime 边界：UI、Application、Capabilities 三个领域组成横向调用链，Runtime 作为运行时基座横跨三者下方并向上提供支撑。外部的 Human、Platform UI、Other Applications、Local Storage、OS Services、Device APIs、Hardware、Network Stack、Backend / Cloud、Platform Execution 分布在四周，与内部领域形成多对多连接；①②③ 为跨平台领域区块（逻辑、绘制、运行时），玫红连线为平台接口层。</desc>
+  <defs>
+    <style>
+      text { font-family: -apple-system, "Segoe UI", "Microsoft YaHei", "PingFang SC", sans-serif; }
+      .app-frame { fill: var(--fig-card, #ffffff); stroke: var(--fig-line, #ddd7cf); stroke-width: 1.2; }
+      .app-tab { fill: var(--fig-accent, #b03a2e); }
+      .app-tab-text { fill: #fff; font-size: 9.5px; font-weight: 600; letter-spacing: .14em; font-family: ui-monospace, Consolas, monospace; }
+      .app-subcaption { fill: var(--fig-faint, #8a857e); font-size: 11px; }
+      .internal-node rect { fill: var(--fig-card, #ffffff); stroke: #c9c3ba; stroke-width: 1.2; rx: 11; }
+      .internal-node .name { fill: var(--fig-text, #2b2b2b); font-size: 19px; font-weight: 700; }
+      .internal-node .desc { fill: var(--fig-muted, #6f6b66); font-size: 11px; }
+      .runtime-node rect { fill: var(--fig-accent-bg, #fdf4f2); stroke: var(--fig-accent, #b03a2e); stroke-width: 1.2; }
+      .runtime-node .name { fill: var(--fig-accent-strong, #8c2f25); font-size: 19px; font-weight: 700; }
+      .runtime-node .desc { fill: var(--fig-accent-strong, #8c2f25); font-size: 11px; }
+      .runtime-node .tag { fill: var(--fig-accent, #b03a2e); font-size: 9px; font-weight: 600; letter-spacing: .14em; font-family: ui-monospace, Consolas, monospace; }
+      .external-node rect { fill: var(--fig-card, #ffffff); stroke: var(--fig-line, #ddd7cf); stroke-width: 1; rx: 11; }
+      .external-node .name { fill: var(--fig-text, #2b2b2b); font-size: 16px; font-weight: 700; }
+      .external-node .desc { fill: var(--fig-muted, #6f6b66); font-size: 10.5px; }
+      .external-node .tag { fill: var(--fig-faint, #8a857e); font-size: 8.5px; font-weight: 600; letter-spacing: .14em; font-family: ui-monospace, Consolas, monospace; }
+      .edge { fill: none; stroke: var(--fig-muted, #6f6b66); stroke-width: 1.3; marker-start: url(#mGray); marker-end: url(#mGray); }
+      .edge.internal-edge { stroke: var(--fig-accent, #b03a2e); stroke-width: 1.5; marker-start: url(#mAccent); marker-end: url(#mAccent); }
+      .edge.runtime-edge { stroke: #2a7f73; stroke-width: 1.4; stroke-dasharray: 5 4; marker-start: none; marker-end: url(#mTeal); }
+      .edge.hosted-edge { stroke: #2a7f73; stroke-width: 1.4; stroke-dasharray: 9 4; marker-start: url(#mTeal); marker-end: url(#mTeal); }
+      .edge.indirect-edge { stroke: #a9a29a; stroke-width: 1.2; stroke-dasharray: 1.5 4; stroke-linecap: round; }
+      .edge-label { fill: var(--fig-muted, #6f6b66); font-size: 11.5px; paint-order: stroke; stroke: var(--fig-bg, #fbfaf8); stroke-width: 4px; stroke-linejoin: round; }
+      .edge-label.runtime-label { fill: #2a7f73; }
+      .edge-label.in-frame { stroke: var(--fig-card, #ffffff); }
+      .edge-label.center, .internal-link-label.center { text-anchor: middle; }
+      .edge-label.end { text-anchor: end; }
+      .internal-link-label { fill: var(--fig-accent, #b03a2e); font-size: 11.5px; paint-order: stroke; stroke: var(--fig-card, #ffffff); stroke-width: 4px; stroke-linejoin: round; }
+      .block { fill-opacity: .08; stroke-width: 1.3; stroke-opacity: .7; }
+      .block-label { font-size: 12.5px; font-weight: 700; letter-spacing: .02em; }
+      .edge.platform-edge { stroke: #c2185b; stroke-width: 1.5; marker-start: none; marker-end: url(#mPink); }
+      .platform-label { fill: #c2185b; }
+      .platform-note .swatch { stroke: #c2185b; stroke-width: 3; }
+      .platform-note .title { fill: #c2185b; font-size: 12px; font-weight: 600; letter-spacing: .02em; }
+      .platform-note .body { fill: var(--fig-muted, #6f6b66); font-size: 11px; }
+      .legend-rule { stroke: var(--fig-border, #e8e4de); stroke-width: 1; }
+      .legend text { fill: var(--fig-muted, #6f6b66); font-size: 11.5px; }
+      .legend .k { fill: var(--fig-text, #2b2b2b); font-weight: 600; }
+      .legend .sw-internal { fill: var(--fig-card, #ffffff); stroke: #c9c3ba; stroke-width: 1.2; }
+      .legend .sw-runtime { fill: var(--fig-accent-bg, #fdf4f2); stroke: var(--fig-accent, #b03a2e); stroke-width: 1; }
+      .legend .sw-external { fill: var(--fig-card, #ffffff); stroke: var(--fig-line, #ddd7cf); stroke-width: 1; }
+    </style>
+    <marker id="mGray" markerUnits="userSpaceOnUse" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 .6 L10 5 L0 9.4 L2.6 5 Z" fill="var(--fig-muted, #6f6b66)"/></marker>
+    <marker id="mAccent" markerUnits="userSpaceOnUse" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 .6 L10 5 L0 9.4 L2.6 5 Z" fill="#b03a2e"/></marker>
+    <marker id="mTeal" markerUnits="userSpaceOnUse" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 .6 L10 5 L0 9.4 L2.6 5 Z" fill="#2a7f73"/></marker>
+    <marker id="mPink" markerUnits="userSpaceOnUse" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 .6 L10 5 L0 9.4 L2.6 5 Z" fill="#c2185b"/></marker>
+  </defs>
+ viewBox="0 0 1834 944" aria-labelledby="svgTitle svgDesc">
+          
+          
+          
+
+          <rect width="1834" height="944" fill="var(--fig-bg, #fbfaf8)"/>
+
+
+          <!-- App Runtime boundary (drawn first so that links stay visible) -->
+          <rect class="app-frame" x="366" y="196" width="1048" height="426" rx="16"/>
+          <rect class="app-tab" x="394" y="180" width="118" height="32" rx="7"/>
+          <text class="app-tab-text" x="453" y="199.5" text-anchor="middle">APP RUNTIME</text>
+          <text class="app-subcaption" x="394" y="240">应用边界 · 内部领域</text>
+
+          <!-- App internal domains: UI → Application → Capabilities, Runtime as foundation -->
+          <g class="node-group internal-node">
+            <rect x="400" y="292" width="240" height="110"/>
+            <text class="name" x="520" y="340" text-anchor="middle">UI</text>
+            <text class="desc" x="520" y="362" text-anchor="middle">Presentation · Rendering · Interaction</text>
+          </g>
+          <g class="node-group internal-node">
+            <rect x="770" y="292" width="240" height="110"/>
+            <text class="name" x="890" y="340" text-anchor="middle">Application</text>
+            <text class="desc" x="890" y="362" text-anchor="middle">Use Cases · Business Behavior</text>
+          </g>
+          <g class="node-group internal-node">
+            <rect x="1140" y="292" width="240" height="110"/>
+            <text class="name" x="1260" y="340" text-anchor="middle">Capabilities</text>
+            <text class="desc" x="1260" y="362" text-anchor="middle">Data · Network · Platform APIs</text>
+          </g>
+          <g class="node-group internal-node runtime-node">
+            <rect x="400" y="496" width="980" height="90"/>
+            <text class="name" x="428" y="536">Runtime</text>
+            <text class="desc" x="428" y="558">Execution · Lifecycle · Scheduling</text>
+            <text class="tag" x="1352" y="542" text-anchor="end">运行时基座 · 横切支撑</text>
+          </g>
+
+          <!-- External entities: top = interaction & ecosystem -->
+          <g class="node-group external-node">
+            <rect x="430" y="20" width="220" height="86"/>
+            <text class="tag" x="540" y="45" text-anchor="middle">EXTERNAL ENTITY</text>
+            <text class="name" x="540" y="71" text-anchor="middle">Human</text>
+            <text class="desc" x="540" y="91" text-anchor="middle">User · Input Devices</text>
+          </g>
+          <g class="node-group external-node">
+            <rect x="780" y="20" width="220" height="86"/>
+            <text class="tag" x="890" y="45" text-anchor="middle">APPLICATION ECOSYSTEM</text>
+            <text class="name" x="890" y="71" text-anchor="middle">Other Applications</text>
+            <text class="desc" x="890" y="91" text-anchor="middle">App Invocation · IPC · Sharing</text>
+          </g>
+          <g class="node-group external-node">
+            <rect x="1150" y="20" width="220" height="86"/>
+            <text class="tag" x="1260" y="45" text-anchor="middle">PLATFORM RESOURCE</text>
+            <text class="name" x="1260" y="71" text-anchor="middle">Local Storage</text>
+            <text class="desc" x="1260" y="91" text-anchor="middle">File System · Database</text>
+          </g>
+
+          <!-- External entities: left = platform window system -->
+          <g class="node-group external-node">
+            <rect x="40" y="304" width="220" height="86"/>
+            <text class="tag" x="150" y="329" text-anchor="middle">PLATFORM</text>
+            <text class="name" x="150" y="355" text-anchor="middle">Platform UI</text>
+            <text class="desc" x="150" y="375" text-anchor="middle">Window · Rendering · Input</text>
+          </g>
+
+          <!-- External entities: right = platform APIs, physical resources, infrastructure, remote services -->
+          <g class="node-group external-node">
+            <rect x="1574" y="96" width="220" height="86"/>
+            <text class="tag" x="1684" y="121" text-anchor="middle">PHYSICAL RESOURCE</text>
+            <text class="name" x="1684" y="147" text-anchor="middle">Hardware</text>
+            <text class="desc" x="1684" y="167" text-anchor="middle">Physical Devices</text>
+          </g>
+          <g class="node-group external-node">
+            <rect x="1574" y="238" width="220" height="86"/>
+            <text class="tag" x="1684" y="263" text-anchor="middle">PLATFORM API</text>
+            <text class="name" x="1684" y="289" text-anchor="middle">Device APIs</text>
+            <text class="desc" x="1684" y="309" text-anchor="middle">Camera · Location · Sensors</text>
+          </g>
+          <g class="node-group external-node">
+            <rect x="1574" y="380" width="220" height="86"/>
+            <text class="tag" x="1684" y="405" text-anchor="middle">COMMUNICATION INFRASTRUCTURE</text>
+            <text class="name" x="1684" y="431" text-anchor="middle">Network Stack</text>
+            <text class="desc" x="1684" y="451" text-anchor="middle">Connectivity · Transport</text>
+          </g>
+          <g class="node-group external-node">
+            <rect x="1574" y="522" width="220" height="86"/>
+            <text class="tag" x="1684" y="547" text-anchor="middle">REMOTE SERVICES</text>
+            <text class="name" x="1684" y="573" text-anchor="middle">Backend / Cloud</text>
+            <text class="desc" x="1684" y="593" text-anchor="middle">Remote APIs · Services</text>
+          </g>
+
+          <!-- External entities: bottom = platform execution & system services -->
+          <g class="node-group external-node">
+            <rect x="420" y="706" width="220" height="86"/>
+            <text class="tag" x="530" y="731" text-anchor="middle">PLATFORM</text>
+            <text class="name" x="530" y="757" text-anchor="middle">Platform Execution</text>
+            <text class="desc" x="530" y="777" text-anchor="middle">Thread · Process · Scheduler</text>
+          </g>
+          <g class="node-group external-node">
+            <rect x="1020" y="706" width="220" height="86"/>
+            <text class="tag" x="1130" y="731" text-anchor="middle">PLATFORM SERVICES</text>
+            <text class="name" x="1130" y="757" text-anchor="middle">OS Services</text>
+            <text class="desc" x="1130" y="777" text-anchor="middle">Permission · Notification · Clipboard</text>
+          </g>
+
+          <!-- connections: external ↔ internal -->
+          <g class="edge-group">
+            <path class="edge" d="M540 106 V292"/>
+            <text class="edge-label" x="552" y="150">输入 / 反馈</text>
+          </g>
+          <g class="edge-group">
+            <path class="edge" d="M260 347 H400"/>
+            <text class="edge-label center" x="313" y="321">渲染 / 窗口</text>
+            <text class="edge-label center" x="313" y="337">输入分发</text>
+          </g>
+          <g class="edge-group">
+            <path class="edge" d="M890 106 V292"/>
+            <text class="edge-label end" x="878" y="142">启动 / Deep Link</text>
+            <text class="edge-label end" x="878" y="158">外部请求</text>
+          </g>
+          <g class="edge-group">
+            <path class="edge" d="M960 106 V142 Q960 150 968 150 H1197 Q1205 150 1205 158 V292"/>
+            <text class="edge-label center" x="1082" y="142">IPC / 分享 / 文件交换</text>
+          </g>
+          <g class="edge-group">
+            <path class="edge platform-edge" d="M1260 106 V292"/>
+            <text class="edge-label platform-label" x="1272" y="150">文件 / 数据持久化</text>
+          </g>
+          <g class="edge-group">
+            <path class="edge platform-edge" d="M1574 281 H1514 Q1506 281 1506 289 V310 Q1506 318 1498 318 H1380"/>
+            <text class="edge-label center platform-label" x="1460" y="310">设备 API</text>
+          </g>
+          <g class="edge-group">
+            <path class="edge platform-edge" d="M1574 423 H1482 Q1474 423 1474 415 V355 Q1474 347 1466 347 H1380"/>
+            <text class="edge-label center platform-label" x="1524" y="415">连接 / 传输</text>
+          </g>
+          <g class="edge-group">
+            <path class="edge platform-edge" d="M1240 749 H1434 Q1442 749 1442 741 V384 Q1442 376 1434 376 H1380"/>
+            <text class="edge-label center platform-label" x="1341" y="741">系统 API / 权限 / 通知</text>
+          </g>
+          <g class="edge-group">
+            <path class="edge" d="M530 706 V586"/>
+            <text class="edge-label" x="542" y="664">线程 / 进程 / 调度</text>
+          </g>
+          <g class="edge-group">
+            <path class="edge hosted-edge" d="M1130 706 V586"/>
+            <text class="edge-label runtime-label" x="1142" y="664">后台执行 / 生命周期回调</text>
+          </g>
+
+          <!-- connections: external ↔ external (indirect) -->
+          <g class="edge-group">
+            <path class="edge indirect-edge" d="M1684 182 V238"/>
+            <text class="edge-label" x="1696" y="214">经框架 / 驱动</text>
+          </g>
+          <g class="edge-group">
+            <path class="edge indirect-edge" d="M1684 522 V466"/>
+            <text class="edge-label" x="1696" y="498">远程通信</text>
+          </g>
+
+          <!-- connections: App internal call chain -->
+          <g class="edge-group">
+            <path class="edge internal-edge" d="M640 347 H770"/>
+            <text class="internal-link-label center" x="705" y="331">User Actions</text>
+            <text class="internal-link-label center" x="705" y="369">UI State</text>
+          </g>
+          <g class="edge-group">
+            <path class="edge internal-edge" d="M1010 347 H1140"/>
+            <text class="internal-link-label center" x="1075" y="331">Capability Invocation</text>
+            <text class="internal-link-label center" x="1075" y="369">Results</text>
+          </g>
+
+          <!-- connections: Runtime foundation supports the three domains -->
+          <g class="edge-group">
+            <path class="edge runtime-edge" d="M432 496 V402"/>
+            <text class="edge-label runtime-label in-frame" x="444" y="453">Rendering / Event Execution</text>
+          </g>
+          <g class="edge-group">
+            <path class="edge runtime-edge" d="M802 496 V402"/>
+            <text class="edge-label runtime-label in-frame" x="814" y="453">Task Execution</text>
+          </g>
+          <g class="edge-group">
+            <path class="edge runtime-edge" d="M1172 496 V402"/>
+            <text class="edge-label runtime-label in-frame" x="1184" y="453">Resource Management</text>
+          </g>
+
+          <!-- cross-platform domain blocks (rounded right-angle curves, top layer) -->
+          <g class="block-g">
+            <path class="block" d="M 771 280 H 1384 A 16 16 0 0 1 1400 296 V 398 A 16 16 0 0 1 1384 414 H 771 A 16 16 0 0 1 755 398 V 296 A 16 16 0 0 1 771 280 Z" stroke="#6b4fa1" fill="#f1ecf9"/>
+            <text class="block-label" x="762" y="272" fill="#6b4fa1">① 逻辑</text>
+          </g>
+          <g class="block-g">
+            <path class="block" d="M 41 280 H 639 A 16 16 0 0 1 655 296 V 399 A 16 16 0 0 1 639 415 H 41 A 16 16 0 0 1 25 399 V 296 A 16 16 0 0 1 41 280 Z" stroke="#b23a48" fill="#fdf0f2"/>
+            <text class="block-label" x="34" y="264" fill="#b23a48">② 绘制</text>
+          </g>
+          <g class="block-g">
+            <path class="block" d="M 406 486 H 1374 A 16 16 0 0 1 1390 502 V 592 A 16 16 0 0 1 1374 608 H 666 A 16 16 0 0 0 650 624 V 786 A 16 16 0 0 1 634 802 H 406 A 16 16 0 0 1 390 786 V 502 A 16 16 0 0 1 406 486 Z" stroke="#2a7f73" fill="#e7f3ef"/>
+            <text class="block-label" x="400" y="818" fill="#2a7f73">③ 运行时</text>
+          </g>
+          <!-- ④ 平台接口层：用统一颜色标出 Capabilities 与系统服务之间的连线 -->
+          <g class="platform-note" aria-hidden="true">
+            <line class="swatch" x1="1490" y1="665" x2="1548" y2="665"/>
+            <text class="title" x="1556" y="669">④ 平台接口层</text>
+            <text class="body" x="1490" y="691">跨平台只共享接口声明，实现各端。</text>
+            <text class="body" x="1490" y="711">这些玫红连线即接口收口；新增一个 target，</text>
+            <text class="body" x="1490" y="731">每条线都要补一份实现。</text>
+          </g>
+
+          <!-- legend -->
+          <g class="legend" aria-hidden="true">
+            <path class="legend-rule" d="M40 840 H1794"/>
+
+            <rect class="sw-internal" x="64" y="866" width="10" height="10" rx="3"/>
+            <text x="82" y="876"><tspan class="k">App 内部领域</tspan><tspan>（固定结构）</tspan></text>
+            <rect class="sw-runtime" x="257" y="866" width="10" height="10" rx="3"/>
+            <text x="275" y="876"><tspan class="k">Runtime 运行时基座</tspan></text>
+            <rect class="sw-external" x="420" y="866" width="10" height="10" rx="3"/>
+            <text x="438" y="876"><tspan class="k">外部实体</tspan><tspan>（顶部标签为类别）</tspan></text>
+
+            <path class="edge" d="M64 904 H104"/>
+            <text x="114" y="908"><tspan class="k">交互契约</tspan><tspan>　调用 / 事件 / 数据交换</tspan></text>
+            <path class="edge internal-edge" d="M372 904 H412"/>
+            <text x="422" y="908"><tspan class="k">内部领域间契约</tspan></text>
+            <path class="edge runtime-edge" d="M537 904 H577"/>
+            <text x="587" y="908"><tspan class="k">运行时支撑</tspan><tspan>　Runtime → 其他领域</tspan></text>
+            <path class="edge hosted-edge" d="M787 904 H827"/>
+            <text x="837" y="908"><tspan class="k">平台托管 / 生命周期</tspan></text>
+            <path class="edge indirect-edge" d="M977 904 H1017"/>
+            <text x="1027" y="908"><tspan class="k">外部实体间间接关系</tspan></text>
+          </g>
+        
+</svg>

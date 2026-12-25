@@ -1,0 +1,143 @@
+{{- /* 图片全屏查看：文章页配图上方工具条（标题 + 全屏按钮）+ 全屏遮罩层
+  ---------------------------------------------------------------
+  作用对象：
+    · 正文内联 SVG 的 <figure class="ed-figure">（render-image 钩子产出）
+    · 正文的普通 <img>（脚本包一层 .ed-media 定位工具条）
+  行为：
+    · 在每张图上方插入 .ed-fig-bar：左侧「图 N + 说明」，右侧全屏按钮，
+      不压图内内容；标题取自 figure 的 data-fig-title
+    · 点全屏按钮 → 覆盖整个视口的遮罩层展示同一张图（SVG 克隆节点，
+      颜色仍跟随明暗变量；img 直接用原地址）
+    · 点关闭按钮 / 点遮罩空白 / 按 Esc 关闭
+  样式见 custom.css 的「图片全屏查看」段。 */ -}}
+
+<div class="ed-lightbox" data-ed-lightbox hidden role="dialog" aria-modal="true" aria-label="图片全屏查看">
+  <button class="ed-lightbox-close" type="button" data-ed-lightbox-close aria-label="关闭全屏查看" title="关闭（Esc）">
+    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+      <path d="M6 6l12 12M18 6L6 18"/>
+    </svg>
+  </button>
+  <div class="ed-lightbox-stage" data-ed-lightbox-stage></div>
+</div>
+
+<script>
+  (function () {
+    var content = document.querySelector('.ed-single .post-content');
+    var lightbox = document.querySelector('[data-ed-lightbox]');
+    if (!content || !lightbox) return;
+
+    var stage = lightbox.querySelector('[data-ed-lightbox-stage]');
+    var closeBtn = lightbox.querySelector('[data-ed-lightbox-close]');
+    var lastTrigger = null;
+    var closeTimer = null;
+
+    var ICON = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'
+      + '<path d="M8 3H5a2 2 0 0 0-2 2v3"/><path d="M21 8V5a2 2 0 0 0-2-2h-3"/>'
+      + '<path d="M3 16v3a2 2 0 0 0 2 2h3"/><path d="M16 21h3a2 2 0 0 0 2-2v-3"/></svg>';
+
+    function makeButton(source) {
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'ed-zoom-btn';
+      btn.setAttribute('aria-label', '全屏查看');
+      btn.title = '全屏查看';
+      btn.innerHTML = ICON;
+      btn.addEventListener('click', function (e) {
+        e.preventDefault();
+        e.stopPropagation();
+        open(source, btn);
+      });
+      return btn;
+    }
+
+    /* 在图片上方插一条工具条：左侧「图 N + 说明」，右侧全屏按钮 */
+    function decorateBar(container, source, caption, noText) {
+      if (container.querySelector('.ed-fig-bar')) return;
+      var bar = document.createElement('div');
+      bar.className = 'ed-fig-bar';
+      if (caption) {
+        var title = container.tagName.toLowerCase() === 'figure'
+          ? document.createElement('figcaption')
+          : document.createElement('div');
+        title.className = 'ed-fig-title';
+        var no = document.createElement('span');
+        no.className = 'ed-fig-no';
+        no.textContent = noText;
+        var text = document.createElement('span');
+        text.className = 'ed-fig-cap';
+        text.textContent = caption;
+        title.appendChild(no);
+        title.appendChild(text);
+        bar.appendChild(title);
+      }
+      bar.appendChild(makeButton(source));
+      container.insertBefore(bar, container.firstChild);
+    }
+
+    /* 内联 SVG 的 figure：必须在插入工具条之前取到配图 svg，
+       否则后续 querySelector('svg') 会先命中全屏按钮的图标 */
+    Array.prototype.forEach.call(content.querySelectorAll('.ed-figure'), function (fig, idx) {
+      var svg = fig.querySelector('svg');
+      if (!svg) return;
+      decorateBar(fig, function () { return svg; }, fig.getAttribute('data-fig-title'), '图 ' + (idx + 1));
+    });
+
+    /* 为普通 img 包一层 .ed-media，工具条贴在图片上方 */
+    Array.prototype.forEach.call(content.querySelectorAll('img'), function (img) {
+      if (img.closest('.ed-figure') || img.closest('.ed-media')) return;
+      var wrap = document.createElement('div');
+      wrap.className = 'ed-media';
+      img.parentNode.insertBefore(wrap, img);
+      wrap.appendChild(img);
+      decorateBar(wrap, function () { return img; }, null, '');
+    });
+
+    function open(source, trigger) {
+      if (closeTimer) { clearTimeout(closeTimer); closeTimer = null; }
+      stage.innerHTML = '';
+      var node = source();
+      if (!node) return;
+
+      if (node.tagName.toLowerCase() === 'svg') {
+        var clone = node.cloneNode(true);
+        clone.removeAttribute('width');
+        clone.removeAttribute('height');
+        clone.setAttribute('aria-hidden', 'true');
+        stage.appendChild(clone);
+      } else if (node.tagName.toLowerCase() === 'img') {
+        var big = document.createElement('img');
+        big.src = node.currentSrc || node.src;
+        if (node.alt) big.alt = node.alt;
+        big.decoding = 'async';
+        stage.appendChild(big);
+      }
+
+      lastTrigger = trigger || null;
+      lightbox.hidden = false;
+      document.body.classList.add('ed-lightbox-open');
+      window.requestAnimationFrame(function () { lightbox.classList.add('is-open'); });
+      closeBtn.focus();
+    }
+
+    function close() {
+      if (lightbox.hidden) return;
+      lightbox.classList.remove('is-open');
+      document.body.classList.remove('ed-lightbox-open');
+      if (lastTrigger && typeof lastTrigger.focus === 'function') lastTrigger.focus();
+      lastTrigger = null;
+      closeTimer = setTimeout(function () {
+        lightbox.hidden = true;
+        stage.innerHTML = '';
+        closeTimer = null;
+      }, 180);
+    }
+
+    closeBtn.addEventListener('click', close);
+    lightbox.addEventListener('click', function (e) {
+      if (e.target === lightbox || e.target === stage) close();
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && !lightbox.hidden) close();
+    });
+  })();
+</script>
