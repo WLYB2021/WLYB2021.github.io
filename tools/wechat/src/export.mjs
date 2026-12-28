@@ -179,7 +179,9 @@ const images = [];
 const imageOutputs = new Map();
 
 body = transformProse(body, (segment) =>
-  segment.replace(/!\[([^\]]*)\]\(([^)\s]+)\)/g, (full, alt, rawURL) => {
+  // 兼容 Hugo 图题写法 ![alt](/path "title")：title 供站点运行时生成图题，
+  // 公众号包里不需要，只需路径与 alt。
+  segment.replace(/!\[([^\]]*)\]\(([^)\s]+)(?:\s+"[^"]*")?\)/g, (full, alt, rawURL) => {
     if (/^https?:\/\//i.test(rawURL)) {
       fail(`暂不支持远程图片，请先下载到本地: ${rawURL}`);
     }
